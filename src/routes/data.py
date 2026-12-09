@@ -27,7 +27,7 @@ async def upload_file(project_id:str,file:UploadFile,
             content={"message": message}
         )
     project_dir_path=ProjectController().get_project_path(project_id=project_id)
-    file_path=data_controller.generate_unique_filename(
+    file_path,file_id=data_controller.generate_unique_filepath(
         orig_file_name=file.filename,
         project_id=project_id
     )
@@ -42,7 +42,9 @@ async def upload_file(project_id:str,file:UploadFile,
             content={"message": f"File upload failed: {str(e)}"}
         )
     return JSONResponse(
-                content={"message": ResponseSignal.FILE_UPLOADED_SUCCESSFULLY.value
+                content={
+                         "message": ResponseSignal.FILE_UPLOADED_SUCCESSFULLY.value,
+                         "file_id":file_id
                          
                 }
             )        
